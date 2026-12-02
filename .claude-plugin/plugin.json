@@ -1,7 +1,7 @@
 {
   "name": "mr-hardware",
-  "version": "1.0.0",
-  "description": "Mr. Hardware: diseña cualquier hardware con 7 agentes (materiales, precios, simuladores, conexiones, vista, calidad y escalar a real) y entrega un diseño optimizado y listo para armar.",
+  "version": "2.0.0",
+  "description": "Mr. Hardware: diseña cualquier hardware, de un gadget a un robot potente o un auto eléctrico real, con 10 agentes (materiales, precios, simulación, estructural, conexiones, seguridad y normativa, firmware, vista, calidad y escalar a real).",
   "author": {
     "name": "Broskigx",
     "url": "https://github.com/Broskigx"
@@ -9,5 +9,16 @@
   "homepage": "https://github.com/Broskigx/mr-hardware",
   "repository": "https://github.com/Broskigx/mr-hardware",
   "license": "MIT",
-  "keywords": ["hardware", "electronics", "robotics", "simulation", "bom", "iot", "maker"]
+  "keywords": [
+    "hardware",
+    "electronics",
+    "robotics",
+    "simulation",
+    "bom",
+    "iot",
+    "maker",
+    "mechanical-engineering",
+    "ev",
+    "structural"
+  ]
 }

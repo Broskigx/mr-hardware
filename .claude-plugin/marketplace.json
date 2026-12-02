@@ -8,8 +8,8 @@
     {
       "name": "mr-hardware",
       "source": "./",
-      "description": "Diseña cualquier hardware con 7 agentes especialistas: piezas reales, simulación, conexiones, vistas, calidad y escalado a producción.",
-      "version": "1.0.0"
+      "description": "Diseña cualquier hardware, de un gadget a un auto eléctrico real, con 10 agentes: piezas reales, simulación, cálculo estructural, conexiones, seguridad, firmware, vistas y calidad.",
+      "version": "2.0.0"
     }
   ]
 }

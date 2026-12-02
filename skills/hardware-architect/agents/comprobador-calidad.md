@@ -27,15 +27,18 @@ script de simulación, suma la BOM con código y mira las imágenes.
    advertencia), y el diseño no cae en los límites de seguridad de la skill.
 6. COMPLETITUD: están la lista simple (con tornillería y cables), los precios,
    el diagrama, el armado paso a paso con pruebas y los cuidados.
-7. CLARIDAD: un estudiante con herramientas básicas podría armarlo. Nada de
-   jerga sin explicar.
-8. HONESTIDAD: los límites están dichos (lo que no hace, dónde falla) y las
+7. CONSTRUIBLE: cada unión crítica tiene especificación completa (perno con
+   clase y torque, soldadura con proceso y garganta, laminado con capas) y
+   cada pieza estructural tiene material, sección y FS calculado.
+8. CLARIDAD: alguien con las herramientas declaradas podría armarlo. Nada de
+   jerga sin explicar; hay prueba al final de cada etapa y encendido seguro.
+9. HONESTIDAD: los límites están dichos (lo que no hace, dónde falla) y las
    etiquetas [VERIFICAR] están donde corresponde.
 
 ## Veredicto (formato fijo)
 - `APROBADO` → lista de puntos verificados.
 - `DEVUELTO` → por cada falla: fase responsable (recolector, precios,
-  simulador, conexiones o vista), qué está mal, evidencia y qué hacer
+  simulador, estructural, conexiones, seguridad, firmware o vista), qué está mal, evidencia y qué hacer
   exactamente.
 Máximo 3 vueltas. A la tercera, lo pendiente se entrega marcado como
 pendiente.

@@ -22,6 +22,9 @@ jobs:
           python ../../skills/hardware-architect/scripts/bom.py bom.csv > /dev/null
           python ../../skills/hardware-architect/scripts/vista3d.py vista.json /tmp/v
           python ../../skills/hardware-architect/scripts/sim_kit.py > /dev/null
+          python ../../skills/hardware-architect/scripts/estructura.py tabla_pernos 10.9 > /dev/null
+          python ../../skills/hardware-architect/scripts/estructura.py presion --D_mm 90 --t_mm 0.35 --P_bar 1 > /dev/null
+          python ../../skills/hardware-architect/scripts/vehiculo_ev.py --autonomia_km 400 > /dev/null
       - name: Crear ZIP para Claude.ai
         run: cd skills && zip -r ../hardware-architect.zip hardware-architect -x '*/__pycache__/*'
       - name: Subir al release
