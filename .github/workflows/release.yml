@@ -25,10 +25,12 @@ jobs:
       - name: Crear ZIP para Claude.ai
         run: cd skills && zip -r ../hardware-architect.zip hardware-architect -x '*/__pycache__/*'
       - name: Subir al release
-        if: github.event_name == 'release'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "${{ github.event.release.tag_name }}" hardware-architect.zip --clobber
+        run: |
+          TAG="${{ github.event.release.tag_name }}"
+          if [ -z "$TAG" ]; then TAG=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName -q .tagName); fi
+          gh release upload "$TAG" hardware-architect.zip --clobber --repo "$GITHUB_REPOSITORY"
       - uses: actions/upload-artifact@v4
         with:
           name: hardware-architect
