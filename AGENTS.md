@@ -10,4 +10,3 @@ Este repositorio contiene una skill de diseño de hardware.
   cada rol tú mismo en el orden del pipeline.
 - Las herramientas están en `skills/hardware-architect/scripts/` (Python 3 con
   numpy, scipy y matplotlib; Graphviz es opcional).
-- Ejemplo completo de referencia: `examples/pato-trepador/`.

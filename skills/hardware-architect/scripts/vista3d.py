@@ -5,7 +5,7 @@ Uso:  python vista3d.py vista.json salida   -> salida_iso.png, salida_explosion.
 
 Formato de vista.json (medidas en mm; pos = esquina mínima de la caja o centro de la base del cilindro):
 {
-  "titulo": "Pato trepador",
+  "titulo": "Robot de 2 ruedas",
   "piezas": [
     {"nombre": "Chasis", "tipo": "caja", "dim": [140, 120, 3], "pos": [0, 0, 0], "color": "#37474F"},
     {"nombre": "EDF 50 mm", "tipo": "cilindro", "diam": 55, "alto": 34, "pos": [70, 60, 3], "color": "#FBC02D"},

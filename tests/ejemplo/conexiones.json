@@ -1,0 +1,19 @@
+{
+  "titulo": "Robot de 2 ruedas — prueba",
+  "nodos": [
+    {"id": "bat", "label": "Batería 2S 7,4 V", "grupo": "energia"},
+    {"id": "reg", "label": "Regulador 5 V", "grupo": "energia"},
+    {"id": "mcu", "label": "Microcontrolador", "grupo": "control", "pines": ["5V · GND", "P1 P2 → driver"]},
+    {"id": "drv", "label": "Driver de motores", "grupo": "potencia"},
+    {"id": "m1", "label": "Motor izq.", "grupo": "actuador"},
+    {"id": "m2", "label": "Motor der.", "grupo": "actuador"}
+  ],
+  "aristas": [
+    {"de": "bat", "a": "reg", "tipo": "power+gnd", "label": "20 AWG"},
+    {"de": "bat", "a": "drv", "tipo": "power+gnd", "label": "20 AWG"},
+    {"de": "reg", "a": "mcu", "tipo": "power+gnd", "label": "24 AWG"},
+    {"de": "mcu", "a": "drv", "tipo": "signal", "label": "P1 P2"},
+    {"de": "drv", "a": "m1", "tipo": "motor", "label": "A"},
+    {"de": "drv", "a": "m2", "tipo": "motor", "label": "B"}
+  ]
+}

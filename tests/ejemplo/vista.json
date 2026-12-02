@@ -1,0 +1,9 @@
+{
+  "titulo": "Robot de 2 ruedas",
+  "piezas": [
+    {"nombre": "Chasis", "tipo": "caja", "dim": [120, 90, 3], "pos": [0, 0, 0], "color": "#37474F", "explosion": [0, 0, 0]},
+    {"nombre": "Batería", "tipo": "caja", "dim": [60, 30, 18], "pos": [30, 30, 3], "color": "#FF7043", "explosion": [0, 0, 40]},
+    {"nombre": "Rueda izq.", "tipo": "cilindro", "diam": 40, "alto": 8, "pos": [20, -6, 3], "color": "#212121", "explosion": [0, -25, 0]},
+    {"nombre": "Placa", "tipo": "caja", "dim": [50, 40, 10], "pos": [60, 25, 25], "color": "#66BB6A", "explosion": [0, 0, 80]}
+  ]
+}

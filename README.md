@@ -5,10 +5,9 @@
 *Design any hardware with a team of 7 AI agents that source real parts, simulate, verify and hand you a build-ready design. English below.*
 
 ```
-Tú: "Pato RC con cámara 4K que se pega en las paredes y hace Cuak"
-Mr. Hardware: simula 4 variantes → elige la de 4 ventosas → 17 min de autonomía,
-              aguanta caídas de 1,2 m → lista de piezas, precios ($312),
-              diagrama de conexiones, vista 3D y armado paso a paso.
+Tú: "Robot que sube paredes con cámara, menos de 300 USD"
+Mr. Hardware: busca piezas reales → simula varias variantes → elige la mejor →
+              lista de piezas, precios, diagrama de conexiones, vista 3D y armado paso a paso.
 ```
 
 ## Qué hace
@@ -71,7 +70,7 @@ skills/hardware-architect/
   SKILL.md             orquestador (Mr. Hardware)
   agents/              manuales de cada agente (los usa la skill en cualquier entorno)
   scripts/             diagrama.py · bom.py · sim_kit.py · vista3d.py
-examples/pato-trepador/  ejemplo completo: simulación, BOM, diagrama y vista 3D
+tests/ejemplo/          datos mínimos para probar los scripts
 ```
 
 ## Herramientas incluidas

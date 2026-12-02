@@ -1,0 +1,4 @@
+pieza,spec,cantidad,precio_unit,moneda,tienda,url,confianza
+Batería LiPo,2S 1000 mAh,1,12.00,USD,Ejemplo,,MEDIA
+Motorreductor,6 V,2,8.00,USD,Ejemplo,,MEDIA
+Cable de silicona,24 AWG,1 m,3.00,USD,Ejemplo,,VERIFICAR
