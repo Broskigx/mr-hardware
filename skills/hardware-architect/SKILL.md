@@ -189,8 +189,9 @@ al retomar, léelo primero.
 - `bom.py bom.csv`: lista simple + precios + total.
 - `vista3d.py vista.json salida`: vistas isométrica y explosionada + `.obj`.
 
-Si un script no cubre el caso, escribe tu propio código: los scripts ayudan,
-no limitan.
+`estructura.py` y `vehiculo_ev.py` aceptan `--json` para leer los resultados
+sin interpretar texto. Si un script no cubre el caso, escribe tu propio
+código: los scripts ayudan, no limitan.
 
 # REGLAS DE RESPUESTA
 

@@ -1,20 +1,15 @@
 #!/usr/bin/env python3
-"""Cálculos estructurales de Mr. Hardware (unidades SI: N, m, Pa; salidas en mm, MPa, N·m).
-
-Uso por línea de comandos:
-  python estructura.py perno M10 10.9 [--K 0.2] [--carga_kN 12] [--corte]
-  python estructura.py soldadura --pierna_mm 5 --largo_mm 80 --carga_kN 20
-  python estructura.py tubo --D_mm 25.4 --t_mm 1.65 --L_mm 600 --material 4130 --carga_N 1500 [--apoyo voladizo|biapoyada]
-  python estructura.py columna --D_mm 25.4 --t_mm 1.65 --L_mm 800 --material 4130 --carga_kN 10 [--K 1.0]
-  python estructura.py presion --D_mm 90 --t_mm 0.35 --P_bar 6 --material PET
-  python estructura.py tabla_pernos 8.8
-
-Importable:  from estructura import perno, soldadura_filete, tubo_flexion, columna_euler, recipiente_presion, MATERIALES
-"""
+"""estructura.py {perno|soldadura|tubo|columna|presion|tabla_pernos} ... [--json]  (mm, N, kN, bar, MPa)"""
 import argparse
+import json
 import math
 
-# densidad kg/m3, E Pa, fluencia Pa
+
+def _redondear(d):
+    if isinstance(d, dict):
+        return {k: _redondear(v) for k, v in d.items()}
+    return float(f"{d:.4g}") if isinstance(d, float) else d
+
 MATERIALES = {
     "S235": (7850, 200e9, 235e6), "S355": (7850, 210e9, 355e6),
     "4130": (7850, 205e9, 435e6), "inox304": (8000, 193e9, 215e6),
@@ -25,12 +20,11 @@ MATERIALES = {
     "PET": (1380, 2.8e9, 55e6), "PC": (1200, 2.3e9, 60e6),
 }
 AREA_RESISTENTE = {"M3": 5.03, "M4": 8.78, "M5": 14.2, "M6": 20.1, "M8": 36.6, "M10": 58.0,
-                   "M12": 84.3, "M14": 115, "M16": 157, "M20": 245, "M24": 353}  # mm2
+                   "M12": 84.3, "M14": 115, "M16": 157, "M20": 245, "M24": 353}
 CLASES = {"8.8": (580e6, 800e6), "10.9": (830e6, 1040e6), "12.9": (970e6, 1220e6), "A2-70": (450e6, 700e6)}
 
 
 def perno(metrica="M8", clase="8.8", K=0.20, carga_N=None, corte=False):
-    """Precarga al 75 % de la resistencia de prueba y torque T = K·F·d."""
     d = float(metrica.upper().lstrip("M")) / 1000
     As = AREA_RESISTENTE[metrica.upper()] * 1e-6
     Sp, Su = CLASES[clase]
@@ -40,19 +34,18 @@ def perno(metrica="M8", clase="8.8", K=0.20, carga_N=None, corte=False):
              rotura_tracción_kN=Su * As / 1e3)
     if carga_N:
         if corte:
-            cap = 0.6 * Su * As / 1.25          # corte en la rosca con coef. parcial 1,25
+            cap = 0.6 * Su * As / 1.25
             r["FS_corte"] = cap / carga_N
         else:
-            r["FS_separación"] = F / carga_N    # la junta no se abre si F > carga externa
+            r["FS_separación"] = F / carga_N
             r["FS_rotura"] = Su * As / (F + 0.25 * carga_N) if carga_N else None
     return r
 
 
 def soldadura_filete(pierna_mm, largo_mm, carga_N, admisible_MPa=145):
-    """Filete con electrodo E70 (AISC: 0,30·482 MPa ≈ 145 MPa en la garganta)."""
     a = 0.707 * pierna_mm
-    area = a * largo_mm  # mm2
-    tau = carga_N / area  # MPa
+    area = a * largo_mm
+    tau = carga_N / area
     return dict(garganta_mm=a, esfuerzo_MPa=tau, admisible_MPa=admisible_MPa, FS=admisible_MPa / tau)
 
 
@@ -69,7 +62,7 @@ def tubo_flexion(D_mm, t_mm, L_mm, material, carga_N, apoyo="voladizo"):
     A, I = tubo_props(D, t)
     if apoyo == "voladizo":
         M, defl = carga_N * L, carga_N * L**3 / (3 * E * I)
-    else:  # biapoyada con carga al centro
+    else:
         M, defl = carga_N * L / 4, carga_N * L**3 / (48 * E * I)
     sigma = M * (D / 2) / I
     return dict(esfuerzo_MPa=sigma / 1e6, FS=Sy / sigma, deflexion_mm=defl * 1e3,
@@ -88,10 +81,9 @@ def columna_euler(D_mm, t_mm, L_mm, material, carga_N, K=1.0):
 
 
 def recipiente_presion(D_mm, t_mm, P_bar, material, FS_requerido=4.0):
-    """Cilindro de pared delgada: esfuerzo de anillo σ = P·r/t (conservador: usa fluencia, no estallido real)."""
     rho, E, Sy = MATERIALES[material]
     P = P_bar * 1e5
-    sigma = P * (D_mm / 2) / t_mm  # Pa (mm se cancelan)
+    sigma = P * (D_mm / 2) / t_mm
     P_fluencia = Sy * t_mm / (D_mm / 2) / 1e5
     return dict(esfuerzo_anillo_MPa=sigma / 1e6, FS=Sy / sigma, P_fluencia_bar=P_fluencia,
                 P_max_segura_bar=P_fluencia / FS_requerido,
@@ -122,18 +114,23 @@ def main():
         f.add_argument("--" + k, type=float, required=True)
     f.add_argument("--material", default="PET"); f.add_argument("--FS", type=float, default=4.0)
     t = sub.add_parser("tabla_pernos"); t.add_argument("clase", nargs="?", default="8.8")
+    for sp in (a, b, c, e, f, t):
+        sp.add_argument("--json", action="store_true")
     x = p.parse_args()
+    out = (lambda d: print(json.dumps(_redondear(d), ensure_ascii=False))) if x.json else (lambda d: print(_fmt(d)))
 
     if x.cmd == "perno":
-        print(_fmt(perno(x.metrica, x.clase, x.K, x.carga_kN * 1e3 if x.carga_kN else None, x.corte)))
+        out(perno(x.metrica, x.clase, x.K, x.carga_kN * 1e3 if x.carga_kN else None, x.corte))
     elif x.cmd == "soldadura":
-        print(_fmt(soldadura_filete(x.pierna_mm, x.largo_mm, x.carga_kN * 1e3)))
+        out(soldadura_filete(x.pierna_mm, x.largo_mm, x.carga_kN * 1e3))
     elif x.cmd == "tubo":
-        print(_fmt(tubo_flexion(x.D_mm, x.t_mm, x.L_mm, x.material, x.carga_N, x.apoyo)))
+        out(tubo_flexion(x.D_mm, x.t_mm, x.L_mm, x.material, x.carga_N, x.apoyo))
     elif x.cmd == "columna":
-        print(_fmt(columna_euler(x.D_mm, x.t_mm, x.L_mm, x.material, x.carga_kN * 1e3, x.K)))
+        out(columna_euler(x.D_mm, x.t_mm, x.L_mm, x.material, x.carga_kN * 1e3, x.K))
     elif x.cmd == "presion":
-        print(_fmt(recipiente_presion(x.D_mm, x.t_mm, x.P_bar, x.material, x.FS)))
+        out(recipiente_presion(x.D_mm, x.t_mm, x.P_bar, x.material, x.FS))
+    elif x.cmd == "tabla_pernos" and x.json:
+        print(json.dumps(_redondear({m: perno(m, x.clase, 0.2) for m in ["M3", "M4", "M5", "M6", "M8", "M10", "M12", "M16", "M20"]}), ensure_ascii=False))
     elif x.cmd == "tabla_pernos":
         print(f"| Métrica | Clase {x.clase} | Precarga (kN) | Torque seco K=0,2 (N·m) | Torque lubricado K=0,15 (N·m) |")
         print("|---|---|---|---|---|")

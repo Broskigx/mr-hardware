@@ -1,16 +1,5 @@
 #!/usr/bin/env python3
-"""BOM y precios de Mr. Hardware.
-
-Uso:  python bom.py bom.csv [salida.md]
-
-Columnas de bom.csv (encabezado obligatorio):
-pieza,spec,cantidad,precio_unit,moneda,tienda,url,confianza
-- cantidad puede llevar unidad: "2", "0.5 m", "50 cm"
-- precio_unit es el precio por unidad de compra; si la línea es un kit, cantidad=1
-- confianza: ALTA / MEDIA / BAJA / VERIFICAR
-
-Salida: lista simple ("Pieza (spec) — Cantidad N"), tabla de precios y total por moneda.
-"""
+"""bom.py bom.csv [salida.md]  — columnas: pieza,spec,cantidad,precio_unit,moneda,tienda,url,confianza"""
 import csv
 import re
 import sys
@@ -42,7 +31,6 @@ def main():
     for f in filas:
         pu = float(f.get("precio_unit") or 0)
         q = cantidad_num(f["cantidad"])
-        # unidades de largo: el precio_unit se toma por la cantidad comprada como kit
         if re.search(r"[a-zA-Z]", f["cantidad"] or ""):
             q = 1.0
         sub = pu * q

@@ -1,24 +1,6 @@
 #!/usr/bin/env python3
-"""Diagrama de conexiones de Mr. Hardware.
-
-Uso:  python diagrama.py conexiones.json salida      -> salida.png + salida.svg (+ salida.dot)
-
-Formato de conexiones.json:
-{
-  "titulo": "Mi robot — Diagrama de conexiones",
-  "nodos": [
-    {"id": "bat", "label": "Batería LiPo 3S 850 mAh", "grupo": "energia"},
-    {"id": "mcu", "label": "XIAO ESP32S3", "grupo": "control",
-     "pines": ["D0 ← batería", "D1 → ESC"]}
-  ],
-  "aristas": [
-    {"de": "bat", "a": "esc", "tipo": "power+gnd", "label": "14 AWG"},
-    {"de": "mcu", "a": "esc", "tipo": "signal", "label": "D1 → señal"}
-  ]
-}
-grupos: energia, potencia, control, actuador, sensor, audio, comunicacion, mecanico, otro
-tipos:  power, gnd, power+gnd, signal, motor, fase, opcional
-"""
+"""diagrama.py conexiones.json salida  — {titulo, nodos:[{id,label,grupo,pines?}], aristas:[{de,a,tipo,label}]}
+grupos: energia potencia control actuador sensor audio comunicacion mecanico otro · tipos: power gnd power+gnd signal motor fase opcional"""
 import json
 import shutil
 import subprocess

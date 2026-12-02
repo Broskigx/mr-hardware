@@ -1,15 +1,5 @@
 #!/usr/bin/env python3
-"""Kit de simulación de Mr. Hardware (importable).
-
-    import sys; sys.path.insert(0, "<ruta>/scripts")
-    from sim_kit import Variante, comparar, monte_carlo, barrido, tabla_md, grafico_variantes
-
-Idea: cada variante es una función modelo(params, escenario) -> dict de métricas.
-Los criterios dicen qué métrica debe ser >= o <= un umbral para PASA.
-
-Ejemplo mínimo (correr este archivo):
-    python sim_kit.py
-"""
+"""sim_kit: Variante, comparar, monte_carlo, barrido, tabla_md, grafico_variantes. Criterio = (metrica, ">="|"<=", umbral)."""
 from dataclasses import dataclass, field
 from typing import Callable, Dict, List, Tuple
 
@@ -25,7 +15,6 @@ class Variante:
     params: dict = field(default_factory=dict)
 
 
-# criterio: (metrica, ">=" | "<=", umbral)
 Criterio = Tuple[str, str, float]
 
 
@@ -40,7 +29,6 @@ def cumple(m: Metricas, criterios: List[Criterio]) -> Tuple[bool, List[str]]:
 
 
 def comparar(variantes: List[Variante], escenarios: Dict[str, dict], criterios: List[Criterio]):
-    """Devuelve {variante: {escenario: (metricas, pasa, fallas)}}."""
     res = {}
     for v in variantes:
         res[v.nombre] = {}
@@ -82,7 +70,6 @@ def monte_carlo(modelo, params: dict, escenario: dict, tolerancias: Dict[str, Tu
 
 def barrido(modelo, params: dict, escenario: dict, clave: str, valores, objetivo: str,
             criterios: List[Criterio], maximizar: bool = True):
-    """Optimiza un parámetro. Avisa si el óptimo queda en el borde del rango."""
     mejor = None
     for x in valores:
         p = dict(params); p[clave] = x
@@ -132,12 +119,11 @@ def grafico_variantes(res, metrica: str, ruta: str, titulo: str = "", umbral: fl
 
 
 if __name__ == "__main__":
-    # Ejemplo: ¿qué batería deja volar más a un dron de 250 g?
     g = 9.81
     def dron(p, e):
         masa = p["masa_base"] + p["masa_bat"]
-        A_rotor = 4 * np.pi * 0.0381 ** 2             # 4 hélices de 3"
-        P_hover = (masa * g) ** 1.5 / np.sqrt(2 * 1.2 * A_rotor) / 0.45   # teoría de momento / eficiencia total
+        A_rotor = 4 * np.pi * 0.0381 ** 2
+        P_hover = (masa * g) ** 1.5 / np.sqrt(2 * 1.2 * A_rotor) / 0.45
         return {"autonomia_min": 0.8 * p["Wh"] / P_hover * 60 * e["eficiencia"],
                 "empuje_peso": p["empuje_max"] / (masa * g)}
     var = [Variante("2S 1000", dron, dict(masa_base=.17, masa_bat=.06, Wh=7.4, empuje_max=8)),

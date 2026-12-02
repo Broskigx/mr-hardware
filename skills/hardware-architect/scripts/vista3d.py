@@ -1,21 +1,5 @@
 #!/usr/bin/env python3
-"""Vista 3D de Mr. Hardware: isométrica + explosionada (PNG) y modelo .obj a partir de bloques.
-
-Uso:  python vista3d.py vista.json salida   -> salida_iso.png, salida_explosion.png, salida.obj
-
-Formato de vista.json (medidas en mm; pos = esquina mínima de la caja o centro de la base del cilindro):
-{
-  "titulo": "Robot de 2 ruedas",
-  "piezas": [
-    {"nombre": "Chasis", "tipo": "caja", "dim": [140, 120, 3], "pos": [0, 0, 0], "color": "#37474F"},
-    {"nombre": "EDF 50 mm", "tipo": "cilindro", "diam": 55, "alto": 34, "pos": [70, 60, 3], "color": "#FBC02D"},
-    {"nombre": "Batería", "tipo": "caja", "dim": [60, 30, 22], "pos": [10, 45, 3], "color": "#FF7043",
-     "explosion": [0, 0, 40]}
-  ]
-}
-"alpha" (opcional, 0-1): transparencia, útil para carcasas.
-"explosion" (opcional): desplazamiento en mm para la vista explosionada; por defecto se separa en Z por capas.
-"""
+"""vista3d.py vista.json salida  — {titulo, piezas:[{nombre, tipo:caja|cilindro, dim|diam+alto, pos, color, alpha?, explosion?}]} (mm)"""
 import json
 import sys
 import warnings
@@ -69,7 +53,6 @@ def dibujar(piezas, ruta, titulo, explosion=False):
             caras_all.append(v[c]); colores.append(rgba)
         cx, cy, _ = v.mean(axis=0)
         etiquetas.append((cx, cy, v[:, 2].max() + 3, p["nombre"]))
-    # una sola colección: matplotlib ordena todas las caras juntas por profundidad
     ax.add_collection3d(Poly3DCollection(caras_all, facecolors=colores,
                                          edgecolor="#263238", linewidths=0.4))
     for x, y, z, t in etiquetas:

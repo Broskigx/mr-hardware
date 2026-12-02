@@ -1,20 +1,18 @@
 #!/usr/bin/env python3
-"""Dimensionado de vehículo eléctrico de Mr. Hardware: energía, batería, potencia y aceleración.
-
-Uso:
-  python vehiculo_ev.py --autonomia_km 400 --masa_sin_bateria_kg 1150 --CdA 0.55 --Crr 0.009 \
-      --v_crucero_kmh 100 --v_max_kmh 160 --t_0a100_s 7 [--celda nmc21700|lfp_prismatica|modulo_ev] [--grafico salida.png]
-
-Itera la masa porque la batería pesa: más autonomía → más batería → más masa → más consumo.
-Salida: consumo (Wh/km) por velocidad, kWh necesarios, celdas en S×P, masa del pack, potencia y par.
-"""
+"""vehiculo_ev.py --autonomia_km --masa_sin_bateria_kg --CdA --Crr --v_crucero_kmh --v_max_kmh --t_0a100_s [--celda] [--grafico] [--json]"""
 import argparse
+import json
 import math
+
+
+def _redondear(d):
+    if isinstance(d, dict):
+        return {k: _redondear(v) for k, v in d.items()}
+    return float(f"{d:.4g}") if isinstance(d, float) else d
 
 g, rho_aire = 9.81, 1.20
 
 CELDAS = {
-    # Wh/kg a nivel de pack (incluye estructura, BMS y refrigeración), V nominal por celda, Ah, kg por celda
     "nmc21700": dict(pack_Wh_kg=170, V=3.6, Ah=5.0, kg=0.070),
     "lfp_prismatica": dict(pack_Wh_kg=130, V=3.2, Ah=280.0, kg=5.4),
     "modulo_ev": dict(pack_Wh_kg=150, V=3.7, Ah=60.0, kg=0.9),
@@ -35,7 +33,7 @@ def dimensionar(autonomia_km, masa_base, CdA, Crr, v_kmh, v_max_kmh, t0100, celd
         kWh_util = Wh_km * autonomia_km * (1 + reserva) / 1000
         kWh_bruto = kWh_util / util
         masa_pack = kWh_bruto * 1000 / c["pack_Wh_kg"]
-        nueva = masa_base + masa_pack + 75  # + conductor
+        nueva = masa_base + masa_pack + 75
         if abs(nueva - masa) < 0.5:
             break
         masa = nueva
@@ -43,10 +41,7 @@ def dimensionar(autonomia_km, masa_base, CdA, Crr, v_kmh, v_max_kmh, t0100, celd
     Wh_celda = c["V"] * c["Ah"]
     P = math.ceil(kWh_bruto * 1000 / (S * Wh_celda))
     V_pack = S * c["V"]
-    # potencia: máximo de (aceleración 0-100) y (v_max)
     v100 = 100 / 3.6
-    # potencia ideal a potencia constante = m·v²/(2t); ×1,9 por límite de tracción/par a baja velocidad,
-    # pérdidas y resistencias (calibrado con EVs de producción: masa, 0-100 y potencia pico publicados)
     P_acel = 1.9 * masa * v100**2 / (2 * t0100)
     P_vmax = potencia_crucero(masa, v_max_kmh / 3.6, CdA, Crr, auxiliares_W=0)
     P_motor = max(P_acel, P_vmax) * 1.1
@@ -69,14 +64,16 @@ def main():
     ap.add_argument("--t_0a100_s", type=float, default=7)
     ap.add_argument("--celda", default="nmc21700", choices=CELDAS)
     ap.add_argument("--grafico")
+    ap.add_argument("--json", action="store_true")
     x = ap.parse_args()
     r = dimensionar(x.autonomia_km, x.masa_sin_bateria_kg, x.CdA, x.Crr, x.v_crucero_kmh, x.v_max_kmh, x.t_0a100_s, x.celda)
+    r["consumo_por_velocidad_Wh_km"] = {vk: round(potencia_crucero(r["masa_total_kg"], vk / 3.6, x.CdA, x.Crr) / (vk / 3.6) / 3.6)
+                                        for vk in (50, 80, 100, 120, 130)}
+    if x.json:
+        print(json.dumps(_redondear(r), ensure_ascii=False))
+        return
     for k, v in r.items():
         print(f"{k}: {v:.1f}" if isinstance(v, float) else f"{k}: {v}")
-    print("\nConsumo por velocidad (con la masa final):")
-    for vk in (50, 80, 100, 120, 130):
-        v = vk / 3.6
-        print(f"  {vk} km/h: {potencia_crucero(r['masa_total_kg'], v, x.CdA, x.Crr) / v / 3.6:.0f} Wh/km")
     if x.grafico:
         import matplotlib
         matplotlib.use("Agg")
