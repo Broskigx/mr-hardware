@@ -1,0 +1,14 @@
+{
+  "titulo": "Pato trepador v3",
+  "piezas": [
+    {"nombre": "Chasis + 4 ventosas", "tipo": "caja", "dim": [140, 120, 4], "pos": [0, 0, 0], "color": "#37474F", "explosion": [0, 0, 0]},
+    {"nombre": "EDF 50 mm", "tipo": "cilindro", "diam": 55, "alto": 34, "pos": [95, 60, 4], "color": "#FBC02D", "explosion": [0, 0, 30]},
+    {"nombre": "Batería 3S", "tipo": "caja", "dim": [60, 30, 22], "pos": [8, 45, 4], "color": "#FF7043", "explosion": [0, 0, 60]},
+    {"nombre": "Motor izq.", "tipo": "caja", "dim": [24, 10, 12], "pos": [40, 0, 4], "color": "#7E57C2", "explosion": [0, -30, 20]},
+    {"nombre": "Motor der.", "tipo": "caja", "dim": [24, 10, 12], "pos": [40, 110, 4], "color": "#7E57C2", "explosion": [0, 30, 20]},
+    {"nombre": "ESC", "tipo": "caja", "dim": [60, 25, 8], "pos": [8, 10, 4], "color": "#FFF176", "explosion": [0, 0, 45]},
+    {"nombre": "XIAO + placas", "tipo": "caja", "dim": [30, 25, 12], "pos": [10, 82, 4], "color": "#66BB6A", "explosion": [0, 0, 80]},
+    {"nombre": "Cámara 4K", "tipo": "caja", "dim": [25, 54, 21], "pos": [-25, 33, 10], "color": "#90A4AE", "explosion": [-30, 0, 40]},
+    {"nombre": "Carcasa pato", "tipo": "caja", "dim": [140, 120, 45], "pos": [0, 0, 40], "color": "#FFEB3B", "alpha": 0.25, "explosion": [0, 0, 140]}
+  ]
+}

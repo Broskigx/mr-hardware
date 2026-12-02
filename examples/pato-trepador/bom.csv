@@ -1,0 +1,14 @@
+pieza,spec,cantidad,precio_unit,moneda,tienda,url,confianza
+EDF 50 mm + motor,11 aspas 4900KV 3S,1,35.00,USD,Turbines-RC,https://www.turbines-rc.com/en/turbines-rc-fd/2677-edf-ducted-fan-fd-model-50mm-11-blades-3s-motor-4900kv.html,ALTA
+ESC Hobbywing Skywalker 40A V2,BEC 5 V 5 A,1,19.99,USD,AMain,https://amainhobbies.com/hobbywing-skywalker-40a-v2-40-amp-brushless-esc-34s-hwa80060022/p1485319,ALTA
+LiPo Tattu 3S 850 mAh,45C XT30,1,13.00,USD,Adorama,https://www.adorama.com/ta453s1pxt3.html,ALTA
+Motorreductor Pololu HP 150:1,6 V ref. 997,2,23.95,USD,Pololu,https://www.pololu.com/product/997,ALTA
+Ruedas Pololu 32x7 mm (par),ref. 1087,1,4.45,USD,Pololu,https://www.pololu.com/product/1087,ALTA
+XIAO ESP32S3 Sense,cámara OV2640,1,20.00,USD,Core Electronics,https://core-electronics.com.au/seeed-studio-xiao-esp32s3-sense-24ghz-wi-fi-ble-50-ov2640-camera-sensor-digital-microphone-battery-charge-supported-rich-interface-iot-embedded-ml.html,MEDIA
+RunCam Thumb Pro + microSD 64 GB,4K 16 g,1,100.00,USD,GetFPV,https://www.getfpv.com/runcam-thumb-pro-4k-hd-action-camera-wide-fov.html,VERIFICAR
+DRV8833 Pololu,ref. 2130,1,10.95,USD,Pololu,https://www.pololu.com/product/2130,ALTA
+MAX98357A Adafruit,ref. 3006,1,5.95,USD,Adafruit,https://www.adafruit.com/product/3006,ALTA
+IMU LSM6DSOX Adafruit,ref. 4438,1,11.95,USD,Adafruit,https://www.adafruit.com/product/4438,ALTA
+Kit cables y componentes,XT30 fusible 14-28 AWG R C,1,20.00,USD,Genérico,,MEDIA
+Kit tornillería y montaje,insertos M2 tornillos burlete velcro,1,16.00,USD,Genérico,,MEDIA
+Filamento,PETG PLA TPU ~130 g,1,7.00,USD,Genérico,,MEDIA

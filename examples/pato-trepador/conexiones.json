@@ -1,0 +1,40 @@
+{
+  "titulo": "Pato trepador v3 — Diagrama de conexiones",
+  "nodos": [
+    {"id": "bat", "label": "Batería LiPo Tattu 3S 850 mAh", "grupo": "energia"},
+    {"id": "fus", "label": "Fusible 15 A", "grupo": "energia"},
+    {"id": "esc", "label": "ESC Skywalker 40A V2 (BEC 5 V / 5 A)", "grupo": "potencia"},
+    {"id": "edf", "label": "EDF 50 mm 4900KV", "grupo": "actuador"},
+    {"id": "bus", "label": "Bus 5 V + condensador 470 µF", "grupo": "energia"},
+    {"id": "div", "label": "Divisor 100k / 27k", "grupo": "otro"},
+    {"id": "mcu", "label": "XIAO ESP32S3 Sense", "grupo": "control",
+     "pines": ["5V ← bus · GND", "D0 ← divisor", "D1 → ESC", "D2 D3 → motor izq.", "D4 D5 → motor der.", "D6 D7 D8 → I2S", "D9 SDA · D10 SCL"]},
+    {"id": "drv", "label": "DRV8833", "grupo": "potencia"},
+    {"id": "mi", "label": "Motor izq. Pololu HP 150:1", "grupo": "actuador"},
+    {"id": "md", "label": "Motor der. Pololu HP 150:1", "grupo": "actuador"},
+    {"id": "amp", "label": "MAX98357A", "grupo": "audio"},
+    {"id": "spk", "label": "Parlante 8 Ω «CUAK»", "grupo": "audio"},
+    {"id": "imu", "label": "IMU LSM6DSOX (corta en caída)", "grupo": "sensor"},
+    {"id": "cam", "label": "RunCam Thumb Pro 4K", "grupo": "sensor"}
+  ],
+  "aristas": [
+    {"de": "bat", "a": "fus", "tipo": "power", "label": "+ 14 AWG"},
+    {"de": "fus", "a": "esc", "tipo": "power", "label": "+ 14 AWG"},
+    {"de": "bat", "a": "esc", "tipo": "gnd", "label": "GND 14 AWG"},
+    {"de": "esc", "a": "edf", "tipo": "fase", "label": "3 balas 3,5 mm"},
+    {"de": "esc", "a": "bus", "tipo": "power+gnd", "label": "cable servo"},
+    {"de": "fus", "a": "div", "tipo": "opcional", "label": "+ bat 28 AWG"},
+    {"de": "div", "a": "mcu", "tipo": "signal", "label": "D0"},
+    {"de": "mcu", "a": "esc", "tipo": "signal", "label": "D1 → señal"},
+    {"de": "bus", "a": "mcu", "tipo": "power+gnd", "label": "24 AWG"},
+    {"de": "bus", "a": "drv", "tipo": "power+gnd", "label": "24 AWG"},
+    {"de": "bus", "a": "amp", "tipo": "power+gnd", "label": "24 AWG"},
+    {"de": "bus", "a": "cam", "tipo": "power+gnd", "label": "24 AWG"},
+    {"de": "mcu", "a": "drv", "tipo": "signal", "label": "D2-D5"},
+    {"de": "drv", "a": "mi", "tipo": "motor", "label": "AOUT1/2"},
+    {"de": "drv", "a": "md", "tipo": "motor", "label": "BOUT1/2"},
+    {"de": "mcu", "a": "amp", "tipo": "signal", "label": "D6 D7 D8"},
+    {"de": "amp", "a": "spk", "tipo": "signal", "label": "+ / −"},
+    {"de": "mcu", "a": "imu", "tipo": "signal", "label": "3V3 · D9 · D10"}
+  ]
+}

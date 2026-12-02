@@ -1,0 +1,15 @@
+{
+  "name": "mr-hardware",
+  "owner": {
+    "name": "Broskigx",
+    "url": "https://github.com/Broskigx"
+  },
+  "plugins": [
+    {
+      "name": "mr-hardware",
+      "source": "./",
+      "description": "Diseña cualquier hardware con 7 agentes especialistas: piezas reales, simulación, conexiones, vistas, calidad y escalado a producción.",
+      "version": "1.0.0"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+name: Empaquetar skill
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probar scripts
+        run: |
+          sudo apt-get install -y graphviz >/dev/null
+          pip install -r requirements.txt
+          cd examples/pato-trepador
+          python ../../skills/hardware-architect/scripts/diagrama.py conexiones.json /tmp/d
+          python ../../skills/hardware-architect/scripts/bom.py bom.csv > /dev/null
+          python ../../skills/hardware-architect/scripts/vista3d.py vista.json /tmp/v
+          python ../../skills/hardware-architect/scripts/sim_kit.py > /dev/null
+      - name: Crear ZIP para Claude.ai
+        run: cd skills && zip -r ../hardware-architect.zip hardware-architect -x '*/__pycache__/*'
+      - name: Subir al release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" hardware-architect.zip --clobber
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hardware-architect
+          path: hardware-architect.zip
